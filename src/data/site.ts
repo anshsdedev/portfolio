@@ -28,7 +28,7 @@ export const site = {
   availability: "Immediate Remote Joiner",
   bookingUrl: "https://www.linkedin.com/in/anshsdedev/",
   /** File in /public to offer as a download; leave empty to hide the resume links. */
-  resumeFile: "" as string,
+  resumeFile: "Ansh_Singh_Resume.pdf" as string,
 };
 
 export const navLinks = [
