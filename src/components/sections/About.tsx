@@ -13,7 +13,8 @@ import {
   SplitHeading,
 } from "@/components/ui/primitives";
 import { Icon } from "@/components/ui/Icon";
-import { initials } from "@/lib/identity";
+import Image from "next/image";
+import portrait from "@/assets/portrait.webp";
 
 export function About() {
   return (
@@ -63,12 +64,18 @@ export function About() {
             </article>
           </div>
 
-          <article className="relative min-h-72 overflow-hidden rounded-3xl bg-ink md:col-span-2 md:min-h-56 lg:col-span-1">
-            <p aria-hidden className="absolute -right-4 -top-10 select-none font-serif text-[13rem] italic leading-none text-white/10">
-              {initials}
-            </p>
-            <div className="absolute inset-0 bg-[radial-gradient(80%_80%_at_100%_0%,rgba(220,38,38,0.45),transparent_70%)]" />
-            <p className="absolute inset-x-0 bottom-0 p-6 text-sm leading-relaxed text-white/90">
+          <article className="relative min-h-[26rem] overflow-hidden rounded-3xl bg-ink md:col-span-2 md:min-h-56 lg:col-span-1">
+            <div className="absolute inset-0 md:left-[48%]">
+              <Image
+                src={portrait}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 16vw, (min-width: 768px) 32vw, 100vw"
+                className="object-cover object-[center_15%] md:object-top"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 via-35% to-transparent to-60% md:bg-gradient-to-r md:from-ink md:from-45% md:via-ink/40 md:via-55% md:to-transparent md:to-75%" />
+            <p className="absolute inset-x-0 bottom-0 p-6 md:right-[50%] text-sm leading-relaxed text-white/90">
               <span className="sr-only">{site.name}: </span>
               {stats.highlight}
             </p>

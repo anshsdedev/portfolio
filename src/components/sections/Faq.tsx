@@ -1,7 +1,8 @@
 import { faqs, site, type HeadlinePart } from "@/data/site";
 import { Container, SectionLabel, SplitHeading } from "@/components/ui/primitives";
 import { Icon } from "@/components/ui/Icon";
-import { initials } from "@/lib/identity";
+import Image from "next/image";
+import portrait from "@/assets/portrait.webp";
 
 const heading: HeadlinePart[] = [
   { text: "Got Questions?", tone: "accent" },
@@ -24,9 +25,7 @@ export function Faq() {
 
         <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)]">
           <aside className="flex flex-col rounded-3xl bg-gradient-to-br from-white via-red-50 to-red-200 p-6 text-ink sm:p-8">
-            <span aria-hidden className="grid size-12 place-items-center rounded-full bg-red-900 font-display text-sm font-extrabold text-white ring-2 ring-white">
-              {initials}
-            </span>
+            <Image src={portrait} alt="" sizes="48px" className="size-12 rounded-full object-cover object-top ring-2 ring-white" />
             <h3 className="mt-10 text-lg font-bold uppercase tracking-tight">Book a 15 min call</h3>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink/60">
               Have a project in mind? Send me a message on LinkedIn and we can set up a quick call.

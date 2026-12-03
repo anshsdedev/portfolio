@@ -3,7 +3,7 @@ import { clientLogos, site, stats } from "@/data/site";
 import { Container } from "@/components/ui/primitives";
 import { Icon } from "@/components/ui/Icon";
 import { LocalTime } from "./Header";
-import { initials } from "@/lib/identity";
+import portrait from "@/assets/portrait.webp";
 
 const heroStats = [
   { value: stats.experience.value, label: "Years building web apps, APIs & AI products" },
@@ -65,17 +65,21 @@ export function Hero() {
           {/* Identity card */}
           <div className="relative mx-auto w-full max-w-[22rem] lg:max-w-none">
             <div aria-hidden className="absolute -inset-3 rotate-3 rounded-[2.25rem] bg-red-500/25 blur-sm" />
-            <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[2rem] bg-white p-6 text-red-950 shadow-2xl shadow-black/40 sm:p-7">
+            <div className="relative flex aspect-[4/5.6] flex-col justify-between overflow-hidden rounded-[2rem] bg-white p-6 text-red-950 shadow-2xl shadow-black/40 sm:p-7">
               <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-red-950/55">
                 <span>Portfolio · {new Date().getFullYear()}</span>
                 <span className="size-2.5 rounded-full bg-red-700" aria-hidden />
               </div>
-              <p
-                aria-hidden
-                className="text-center font-serif text-[clamp(7rem,30vw,11rem)] italic leading-none tracking-[-0.04em] text-red-800"
-              >
-                {initials}
-              </p>
+              <div className="relative my-4 min-h-0 flex-1 overflow-hidden rounded-2xl bg-red-100">
+                <Image
+                  src={portrait}
+                  alt={`Portrait of ${site.name}`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 30vw, 22rem"
+                  className="object-cover object-[center_25%]"
+                />
+              </div>
               <div className="border-t border-red-950/10 pt-4">
                 <p className="font-display text-xl font-extrabold tracking-tight">{site.name}</p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-red-950/60">
